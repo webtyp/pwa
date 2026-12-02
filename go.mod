@@ -7,7 +7,7 @@ require (
 	webtyp.com/components v0.8.84
 	webtyp.com/dom v0.13.34
 	webtyp.com/html v0.0.30
-	webtyp.com/widget v0.6.57
+	webtyp.com/widget v0.6.58
 )
 
 require (
