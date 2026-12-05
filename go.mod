@@ -19,5 +19,5 @@ require (
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/lang v0.1.24 // indirect
-	webtyp.com/time v0.6.7 // indirect
+	webtyp.com/time v0.6.8 // indirect
 )
