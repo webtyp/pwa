@@ -4,10 +4,10 @@ go 1.27.4
 
 require (
 	webtyp.com/await v0.1.2
-	webtyp.com/components v0.8.85
+	webtyp.com/components v0.8.86
 	webtyp.com/dom v0.13.35
 	webtyp.com/html v0.0.36
-	webtyp.com/widget v0.6.58
+	webtyp.com/widget v0.6.59
 )
 
 require (
@@ -20,4 +20,5 @@ require (
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/lang v0.1.24 // indirect
 	webtyp.com/time v0.6.8 // indirect
+	webtyp.com/widgetstyle v0.0.2 // indirect
 )
