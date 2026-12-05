@@ -6,7 +6,7 @@ require (
 	webtyp.com/await v0.1.2
 	webtyp.com/components v0.8.85
 	webtyp.com/dom v0.13.35
-	webtyp.com/html v0.0.30
+	webtyp.com/html v0.0.36
 	webtyp.com/widget v0.6.58
 )
 
