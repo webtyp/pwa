@@ -26,5 +26,5 @@ webtyp.com/time v0.6.8 h1:WEFpKYfg4+HvjcWsx/BIk7rYoTDuMeZtKoKXLz2M8iA=
 webtyp.com/time v0.6.8/go.mod h1:x5ac3DVAdZiNQVP4KYhS+vBSQUejGkDOYJfy4zqSaRQ=
 webtyp.com/widget v0.6.60 h1:wTgjBvKD+UUeCOHdDR8We6OJ1YWqbD/hBCCb/eim+zU=
 webtyp.com/widget v0.6.60/go.mod h1:wmN0SwRv7fnft2YvECRTFySNsOCCWPslBmRaLcTSMZg=
-webtyp.com/widgetstyle v0.0.4 h1:4CJ6IGMic//gouigfrmk9aOErBqS9RN85OWemqi6rAg=
-webtyp.com/widgetstyle v0.0.4/go.mod h1:1BiRiHQ5cawzz0lKoqLQvFjUORYW1NjoMML1dm1urPw=
+webtyp.com/widgetstyle v0.0.5 h1:VZrDajvx3x3H1M4Mt+rmXGIgZNqolBcx7BNm6tOhdL8=
+webtyp.com/widgetstyle v0.0.5/go.mod h1:fCZyr+vhDxuuOAxEhu/8RSZuaCVjVnDbbfwomdKoyIQ=
