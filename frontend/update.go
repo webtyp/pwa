@@ -1,6 +1,4 @@
-//go:build wasm
-
-package update
+package frontend
 
 import (
 	"syscall/js"

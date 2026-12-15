@@ -1,22 +1,12 @@
-//go:build !wasm
-
-package pwa
+package buildassets
 
 import (
-	"errors"
-	"fmt"
 	"regexp"
 	"strings"
-)
 
-// Config is what a project declares about itself to be installable.
-type Config struct {
-	Name            string // full name, shown on install ("Clínica Monjitas")
-	ShortName       string // under the home-screen icon; empty = Name
-	Description     string // optional
-	ThemeColor      string // "#rgb" or "#rrggbb": browser toolbar
-	BackgroundColor string // "#rgb" or "#rrggbb": splash screen
-}
+	"webtyp.com/fmt"
+	"webtyp.com/pwa"
+)
 
 // Asset is one file of the application shell.
 type Asset struct {
@@ -66,16 +56,16 @@ var hexColorRegexp = regexp.MustCompile(`^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`)
 
 func validateColor(field, value string) error {
 	if !hexColorRegexp.MatchString(value) {
-		return fmt.Errorf(errBadColor, field, value)
+		return fmt.Errf(errBadColor, field, value)
 	}
 	return nil
 }
 
 // New validates the config and icons and returns the files that do not depend on the shell:
 // insert HeadTags and RegisterScript before hashing the shell, then call ServiceWorker.
-func New(c Config, icons []Icon) (App, error) {
+func New(c pwa.Config, icons []Icon) (App, error) {
 	if c.Name == "" {
-		return App{}, errors.New(errEmptyName)
+		return App{}, fmt.Err(errEmptyName)
 	}
 	if err := validateColor(fieldThemeColor, c.ThemeColor); err != nil {
 		return App{}, err
@@ -85,7 +75,7 @@ func New(c Config, icons []Icon) (App, error) {
 	}
 	for _, size := range []string{iconSizesSmall, iconSizesLarge} {
 		if !hasIcon(icons, size) {
-			return App{}, fmt.Errorf(errMissingIcon, size)
+			return App{}, fmt.Errf(errMissingIcon, size)
 		}
 	}
 	manifest, err := generateManifest(c, icons)
@@ -126,22 +116,22 @@ func (a App) ServiceWorker(shell []Asset) (Worker, error) {
 
 func validateShell(shell []Asset) error {
 	if len(shell) == 0 {
-		return errors.New(errEmptyShell)
+		return fmt.Err(errEmptyShell)
 	}
 	seen := make(map[string]bool, len(shell)) // build side: never compiled to wasm
 	hasRoot := false
 	for _, a := range shell {
 		if !strings.HasPrefix(a.URL, absolutePathStart) {
-			return fmt.Errorf(errNotAbsolute, a.URL)
+			return fmt.Errf(errNotAbsolute, a.URL)
 		}
 		if a.Revision == "" {
-			return fmt.Errorf(errNoRevision, a.URL)
+			return fmt.Errf(errNoRevision, a.URL)
 		}
-		if a.URL == ServiceWorkerPath {
-			return errors.New(errSelfPrecache)
+		if a.URL == pwa.ServiceWorkerPath {
+			return fmt.Err(errSelfPrecache)
 		}
 		if seen[a.URL] {
-			return fmt.Errorf(errListedTwice, a.URL)
+			return fmt.Errf(errListedTwice, a.URL)
 		}
 		seen[a.URL] = true
 		if a.URL == rootURL {
@@ -149,7 +139,7 @@ func validateShell(shell []Asset) error {
 		}
 	}
 	if !hasRoot {
-		return errors.New(errNoRoot)
+		return fmt.Err(errNoRoot)
 	}
 	return nil
 }

@@ -1,6 +1,4 @@
-//go:build !wasm
-
-package pwa
+package buildassets
 
 import (
 	"crypto/sha256"

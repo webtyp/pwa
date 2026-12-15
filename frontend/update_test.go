@@ -1,6 +1,4 @@
-//go:build wasm
-
-package tests
+package frontend
 
 import (
 	"sync/atomic"
@@ -9,19 +7,18 @@ import (
 	"time"
 
 	"webtyp.com/pwa"
-	"webtyp.com/pwa/update"
 )
 
 func TestApply_NoWaitingVersion(t *testing.T) {
-	err := update.Apply()
-	if err != update.ErrNoUpdate {
+	err := Apply()
+	if err != ErrNoUpdate {
 		t.Errorf("expected ErrNoUpdate, got %v", err)
 	}
 }
 
 func TestOnReady_NotCalledWithoutUpdate(t *testing.T) {
 	var called int32
-	update.OnReady(func() {
+	OnReady(func() {
 		atomic.AddInt32(&called, 1)
 	})
 
@@ -33,7 +30,7 @@ func TestOnReady_NotCalledWithoutUpdate(t *testing.T) {
 
 func TestOnReady_CalledOnceOnEvent(t *testing.T) {
 	var called int32
-	update.OnReady(func() {
+	OnReady(func() {
 		atomic.AddInt32(&called, 1)
 	})
 

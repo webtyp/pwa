@@ -1,16 +1,15 @@
-//go:build !wasm
-
 package tests
 
 import (
 	"testing"
 
 	"webtyp.com/pwa"
+	pwabuild "webtyp.com/pwa/buildassets"
 )
 
 func TestHashedNameIsRecognised(t *testing.T) {
 	for _, name := range []string{"style.css", "client.wasm", "LICENSE", "a.b.js"} {
-		h := pwa.HashedName(name, []byte("content of "+name))
+		h := pwabuild.HashedName(name, []byte("content of "+name))
 		if !pwa.IsHashedName("/" + h) {
 			t.Errorf("IsHashedName(%q) = false for a name HashedName wrote", h)
 		}
@@ -18,8 +17,8 @@ func TestHashedNameIsRecognised(t *testing.T) {
 			t.Errorf("IsHashedName(%q) = true for an unhashed name", name)
 		}
 	}
-	first := pwa.HashedName("style.css", []byte("x"))
-	second := pwa.HashedName("style.css", []byte("x"))
+	first := pwabuild.HashedName("style.css", []byte("x"))
+	second := pwabuild.HashedName("style.css", []byte("x"))
 	if first != second {
 		t.Error("HashedName is not deterministic")
 	}

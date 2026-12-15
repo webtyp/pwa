@@ -1,16 +1,12 @@
-//go:build !wasm
-
-package tests
+package frontend
 
 import (
 	"strings"
 	"testing"
-
-	"webtyp.com/pwa/ui"
 )
 
 func TestUpdatePrompt(t *testing.T) {
-	prompt := ui.UpdatePrompt()
+	prompt := UpdatePrompt()
 	html := prompt.String()
 
 	if !strings.Contains(html, "updateprompt") {

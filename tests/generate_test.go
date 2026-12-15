@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -11,6 +9,7 @@ import (
 	"testing"
 
 	"webtyp.com/pwa"
+	pwabuild "webtyp.com/pwa/buildassets"
 )
 
 func validConfig() pwa.Config {
@@ -21,15 +20,15 @@ func validConfig() pwa.Config {
 	}
 }
 
-func validIcons() []pwa.Icon {
-	return []pwa.Icon{
+func validIcons() []pwabuild.Icon {
+	return []pwabuild.Icon{
 		{URL: "/icon-192.png", Sizes: "192x192", Type: "image/png"},
 		{URL: "/icon-512.png", Sizes: "512x512", Type: "image/png"},
 	}
 }
 
-func validShell() []pwa.Asset {
-	return []pwa.Asset{
+func validShell() []pwabuild.Asset {
+	return []pwabuild.Asset{
 		{URL: "/", Revision: "rev1"},
 		{URL: "/style.3f9a1c2b.css", Revision: "rev2"},
 		{URL: "/script.0d4e5f60.js", Revision: "rev3"},
@@ -38,9 +37,9 @@ func validShell() []pwa.Asset {
 }
 
 // generate runs both steps the way a compiler does: New, then ServiceWorker.
-func generate(t *testing.T, cfg pwa.Config, icons []pwa.Icon, shell []pwa.Asset) (pwa.App, pwa.Worker) {
+func generate(t *testing.T, cfg pwa.Config, icons []pwabuild.Icon, shell []pwabuild.Asset) (pwabuild.App, pwabuild.Worker) {
 	t.Helper()
-	app, err := pwa.New(cfg, icons)
+	app, err := pwabuild.New(cfg, icons)
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
@@ -95,12 +94,12 @@ func TestVersionIgnoresOrder(t *testing.T) {
 	cfg := validConfig()
 	icons := validIcons()
 
-	shell1 := []pwa.Asset{
+	shell1 := []pwabuild.Asset{
 		{URL: "/", Revision: "r1"},
 		{URL: "/a.js", Revision: "r2"},
 		{URL: "/b.css", Revision: "r3"},
 	}
-	shell2 := []pwa.Asset{
+	shell2 := []pwabuild.Asset{
 		{URL: "/b.css", Revision: "r3"},
 		{URL: "/", Revision: "r1"},
 		{URL: "/a.js", Revision: "r2"},
@@ -116,7 +115,7 @@ func TestVersionIgnoresOrder(t *testing.T) {
 		t.Errorf("Expected version length 16, got %d (%q)", len(b1.Version), b1.Version)
 	}
 
-	shell3 := []pwa.Asset{
+	shell3 := []pwabuild.Asset{
 		{URL: "/", Revision: "r1"},
 		{URL: "/a.js", Revision: "r2_changed"},
 		{URL: "/b.css", Revision: "r3"},
@@ -132,8 +131,8 @@ func TestErrors(t *testing.T) {
 	tests := []struct {
 		name    string
 		cfg     pwa.Config
-		icons   []pwa.Icon
-		shell   []pwa.Asset
+		icons   []pwabuild.Icon
+		shell   []pwabuild.Asset
 		wantErr string
 	}{
 		{
@@ -160,7 +159,7 @@ func TestErrors(t *testing.T) {
 		{
 			name: "missing 192x192 icon",
 			cfg:  validConfig(),
-			icons: []pwa.Icon{
+			icons: []pwabuild.Icon{
 				{URL: "/icon-512.png", Sizes: "512x512", Type: "image/png"},
 			},
 			shell:   validShell(),
@@ -169,7 +168,7 @@ func TestErrors(t *testing.T) {
 		{
 			name: "missing 512x512 icon",
 			cfg:  validConfig(),
-			icons: []pwa.Icon{
+			icons: []pwabuild.Icon{
 				{URL: "/icon-192.png", Sizes: "192x192", Type: "image/png"},
 			},
 			shell:   validShell(),
@@ -179,14 +178,14 @@ func TestErrors(t *testing.T) {
 			name:    "empty shell",
 			cfg:     validConfig(),
 			icons:   validIcons(),
-			shell:   []pwa.Asset{},
+			shell:   []pwabuild.Asset{},
 			wantErr: "pwa: the shell is empty",
 		},
 		{
 			name:  "asset URL not absolute",
 			cfg:   validConfig(),
 			icons: validIcons(),
-			shell: []pwa.Asset{
+			shell: []pwabuild.Asset{
 				{URL: "style.css", Revision: "r1"},
 			},
 			wantErr: `pwa: asset URL "style.css" is not an absolute path`,
@@ -195,7 +194,7 @@ func TestErrors(t *testing.T) {
 			name:  "asset missing revision",
 			cfg:   validConfig(),
 			icons: validIcons(),
-			shell: []pwa.Asset{
+			shell: []pwabuild.Asset{
 				{URL: "/style.css", Revision: ""},
 			},
 			wantErr: `pwa: asset "/style.css" has no revision`,
@@ -204,7 +203,7 @@ func TestErrors(t *testing.T) {
 			name:  "asset equals service worker path",
 			cfg:   validConfig(),
 			icons: validIcons(),
-			shell: []pwa.Asset{
+			shell: []pwabuild.Asset{
 				{URL: pwa.ServiceWorkerPath, Revision: "r1"},
 			},
 			wantErr: "pwa: the service worker cannot precache itself",
@@ -213,7 +212,7 @@ func TestErrors(t *testing.T) {
 			name:  "duplicate asset URL",
 			cfg:   validConfig(),
 			icons: validIcons(),
-			shell: []pwa.Asset{
+			shell: []pwabuild.Asset{
 				{URL: "/", Revision: "r1"},
 				{URL: "/style.css", Revision: "r2"},
 				{URL: "/style.css", Revision: "r3"},
@@ -224,7 +223,7 @@ func TestErrors(t *testing.T) {
 			name:  "missing root asset",
 			cfg:   validConfig(),
 			icons: validIcons(),
-			shell: []pwa.Asset{
+			shell: []pwabuild.Asset{
 				{URL: "/index.html", Revision: "r1"},
 			},
 			wantErr: `pwa: the shell does not include "/"`,
@@ -235,7 +234,7 @@ func TestErrors(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			// Each validation is owned by one step: New checks config and icons,
 			// ServiceWorker checks the shell.
-			app, err := pwa.New(tc.cfg, tc.icons)
+			app, err := pwabuild.New(tc.cfg, tc.icons)
 			if err == nil {
 				_, err = app.ServiceWorker(tc.shell)
 			}
@@ -324,7 +323,7 @@ func TestServiceWorker_NoSkipWaitingOnInstall(t *testing.T) {
 // register script, hash the final files, then ServiceWorker. A change to the HTML after the tags
 // were inserted is a new version.
 func TestConsumerShaped(t *testing.T) {
-	app, err := pwa.New(validConfig(), validIcons())
+	app, err := pwabuild.New(validConfig(), validIcons())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -334,7 +333,7 @@ func TestConsumerShaped(t *testing.T) {
 		sum := sha256.Sum256([]byte(s))
 		return hex.EncodeToString(sum[:8])
 	}
-	shell := []pwa.Asset{{URL: "/", Revision: rev(html)}, {URL: "/script.0d4e5f60.js", Revision: rev(js)}}
+	shell := []pwabuild.Asset{{URL: "/", Revision: rev(html)}, {URL: "/script.0d4e5f60.js", Revision: rev(js)}}
 	w1, err := app.ServiceWorker(shell)
 	if err != nil {
 		t.Fatal(err)

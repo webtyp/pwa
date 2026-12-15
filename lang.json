@@ -1,6 +1,10 @@
 {
   "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
-    "New version · Reload": ["Versión nueva · Recargar", "", "", "", "", "", "", ""]
+    "New version · Reload": ["Versión nueva · Recargar", "", "", "", "", "", "", ""],
+    "pwa: Config.Name is empty": ["", "", "", "", "", "", "", ""],
+    "pwa: the service worker cannot precache itself": ["", "", "", "", "", "", "", ""],
+    "pwa: the shell does not include \"/\"": ["", "", "", "", "", "", "", ""],
+    "pwa: the shell is empty": ["", "", "", "", "", "", "", ""]
   }
 }

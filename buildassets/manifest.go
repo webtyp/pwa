@@ -1,9 +1,9 @@
-//go:build !wasm
-
-package pwa
+package buildassets
 
 import (
 	"encoding/json"
+
+	"webtyp.com/pwa"
 )
 
 type manifestIcon struct {
@@ -24,7 +24,7 @@ type manifestJSON struct {
 	Icons           []manifestIcon `json:"icons"`
 }
 
-func generateManifest(c Config, icons []Icon) ([]byte, error) {
+func generateManifest(c pwa.Config, icons []Icon) ([]byte, error) {
 	shortName := c.ShortName
 	if shortName == "" {
 		shortName = c.Name
@@ -55,5 +55,5 @@ func generateManifest(c Config, icons []Icon) ([]byte, error) {
 }
 
 func generateHeadTags(themeColor string) string {
-	return `<link rel="manifest" href="` + ManifestPath + `"><meta name="theme-color" content="` + themeColor + `">`
+	return `<link rel="manifest" href="` + pwa.ManifestPath + `"><meta name="theme-color" content="` + themeColor + `">`
 }

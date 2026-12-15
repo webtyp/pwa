@@ -1,11 +1,11 @@
-//go:build !wasm
-
-package pwa
+package buildassets
 
 import (
 	"encoding/json"
 	"sort"
 	"strings"
+
+	"webtyp.com/pwa"
 )
 
 // No skipWaiting() on install and no clients.claim() — a new version waits until the page applies
@@ -63,17 +63,17 @@ func generateServiceWorker(version string, shell []Asset) ([]byte, error) {
 	}
 
 	res := swTemplate
-	res = strings.ReplaceAll(res, "{{CACHE_PREFIX}}", CachePrefix)
+	res = strings.ReplaceAll(res, "{{CACHE_PREFIX}}", pwa.CachePrefix)
 	res = strings.ReplaceAll(res, "{{VERSION}}", version)
 	res = strings.ReplaceAll(res, "{{SHELL}}", string(shellJSON))
-	res = strings.ReplaceAll(res, "{{MESSAGE_SKIP_WAITING}}", MessageSkipWaiting)
+	res = strings.ReplaceAll(res, "{{MESSAGE_SKIP_WAITING}}", pwa.MessageSkipWaiting)
 
 	return []byte(res), nil
 }
 
 func generateRegisterScript() string {
 	res := registerScriptTemplate
-	res = strings.ReplaceAll(res, "{{SERVICE_WORKER_PATH}}", ServiceWorkerPath)
-	res = strings.ReplaceAll(res, "{{EVENT_UPDATE_READY}}", EventUpdateReady)
+	res = strings.ReplaceAll(res, "{{SERVICE_WORKER_PATH}}", pwa.ServiceWorkerPath)
+	res = strings.ReplaceAll(res, "{{EVENT_UPDATE_READY}}", pwa.EventUpdateReady)
 	return res
 }
