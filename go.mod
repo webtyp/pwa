@@ -6,7 +6,9 @@ require (
 	webtyp.com/await v0.1.2
 	webtyp.com/components v0.8.99
 	webtyp.com/dom v0.13.41
+	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.36
+	webtyp.com/lang v0.1.25
 	webtyp.com/widget v0.6.61
 )
 
@@ -16,9 +18,7 @@ require (
 	webtyp.com/color v0.1.2 // indirect
 	webtyp.com/css v0.4.40 // indirect
 	webtyp.com/escape v0.1.0 // indirect
-	webtyp.com/fmt v1.0.5 // indirect
-	webtyp.com/font v0.0.5 // indirect
-	webtyp.com/lang v0.1.25 // indirect
+	webtyp.com/font v0.0.7 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/widgetstyle v0.0.5 // indirect
 )
