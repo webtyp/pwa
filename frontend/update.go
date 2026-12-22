@@ -1,7 +1,7 @@
 package frontend
 
 import (
-	"syscall/js"
+	"webtyp.com/js"
 
 	"webtyp.com/await"
 	"webtyp.com/pwa"
