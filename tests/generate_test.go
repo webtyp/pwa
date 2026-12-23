@@ -298,6 +298,21 @@ func TestServiceWorker_UsesProtocolNames(t *testing.T) {
 	}
 }
 
+func TestServiceWorker_RegisterUsesTrustedScriptURL(t *testing.T) {
+	b, _ := generate(t, validConfig(), validIcons(), validShell())
+
+	regStr := b.RegisterScript
+	if strings.Contains(regStr, `sw.register("`) {
+		t.Fatalf("RegisterScript must not pass a raw string literal to sw.register (blocked under require-trusted-types-for 'script')")
+	}
+	if !strings.Contains(regStr, "trustedTypes.createPolicy") || !strings.Contains(regStr, "createScriptURL") {
+		t.Errorf("RegisterScript must wrap ServiceWorkerPath with Trusted Types createScriptURL")
+	}
+	if !strings.Contains(regStr, `s.startsWith("//")`) {
+		t.Errorf("RegisterScript createScriptURL policy must reject protocol-relative URLs")
+	}
+}
+
 func TestServiceWorker_NoSkipWaitingOnInstall(t *testing.T) {
 	_, w := generate(t, validConfig(), validIcons(), validShell())
 
