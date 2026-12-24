@@ -8,8 +8,8 @@ require (
 	webtyp.com/dom v0.13.48
 	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.42
-	webtyp.com/js v0.1.14
-	webtyp.com/lang v0.1.25
+	webtyp.com/js v0.1.15
+	webtyp.com/lang v0.1.28
 	webtyp.com/widget v0.6.61
 )
 
